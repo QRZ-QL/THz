@@ -59,16 +59,6 @@ The supplied scripts generate `result_df`, a data frame containing one row per p
 
 The visualization shows `valley_min_dB_diff` at time points 0, 6, 12 and 24 for each sample or treatment group. The baseline difference is set to zero. The current plotting script uses 25 predefined colors and shapes.
 
-The original main script defines a CSV filename but does not explicitly export the data or save the plot. To save the results in an interactive R session after running the script:
-
-```r
-write.csv(result_df, "result_Dab.csv", row.names = FALSE)
-ggplot2::ggsave("THZ_timecourse.pdf", plot = ggplot2::last_plot(),
-                width = 10, height = 7)
-```
-
-For explicit, reproducible file output in non-interactive mode, assign the ggplot expression to `p` in the main script and append `print(p)` and `ggplot2::ggsave("THZ_timecourse.pdf", plot = p, width = 10, height = 7)`. Add the `write.csv()` call after `result_df` is calculated.
-
 Expected runtime on a standard desktop computer: [1 minutes].
 
 ## 4. Instructions for use
